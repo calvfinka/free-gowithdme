@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WiFi Gratis · GoWithDME</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href="https://gowithdme.com/assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f6f8f7;--card:#fff;--fg:#0d1110;--mut:#4b5a55;--pri:#0e5a46;--line:#d5deda;--err:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1110;--card:#161c1a;--fg:#eef3f1;--mut:#9fb0aa;--pri:#34d399;--line:#2a3532;--err:#f2b8b5}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+main{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+h1{margin:0 0 4px;font-size:21px}p{margin:0 0 16px;color:var(--mut);font-size:14px}
+label{display:block;font-size:13px;margin:12px 0 4px;color:var(--mut)}
+input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--fg);font:inherit}
+button{width:100%;margin-top:14px;padding:12px;border:0;border-radius:10px;background:var(--pri);color:#fff;font:600 15px inherit;cursor:pointer}
+@media(prefers-color-scheme:dark){button{color:#04130d}}
+button.g{background:transparent;color:var(--fg);border:1px solid var(--line)}
+button:disabled{opacity:.6}
+.msg{margin-top:12px;font-size:14px;color:var(--err)}.ok{color:var(--pri)}
+a{color:var(--pri)}.big{font-size:44px;text-align:center;margin:6px 0}
+[hidden]{display:none!important}
+</style></head><body>
+<main>
+ <section id="vNo" hidden>
+  <h1>Hampir sampai</h1>
+  <p>Halaman ini dibuka dari jaringan WiFi. Sambungkan HP ke WiFi, lalu buka situs apa saja (misalnya <b>neverssl.com</b>) agar diarahkan ke sini otomatis.</p>
+ </section>
+ <section id="vLogin" hidden>
+  <h1>WiFi Gratis</h1>
+  <p>Masuk dengan akun GoWithDME untuk memakai internet. Tidak perlu sandi WiFi.</p>
+  <form id="f">
+   <label for="e">Email</label><input id="e" type="email" autocomplete="email" required>
+   <label for="p">Kata sandi</label><input id="p" type="password" autocomplete="current-password" required>
+   <button id="b">Masuk &amp; sambungkan</button>
+  </form>
+  <button class="g" id="bg" type="button">Masuk dengan Google</button>
+  <p style="margin:14px 0 0">Belum punya akun? <a href="https://gowithdme.com/id/login" target="_blank" rel="noopener">Daftar di GoWithDME</a>, lalu kembali ke sini.</p>
+ </section>
+ <section id="vOk" hidden>
+  <div class="big">✓</div>
+  <h1 style="text-align:center">Terhubung</h1>
+  <p id="until" style="text-align:center"></p>
+  <button class="g" id="bo" type="button">Putuskan sekarang</button>
+ </section>
+ <div class="msg" id="m" role="alert" hidden></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+var URL_="https://jhqkylnqvhrljpaknjcg.supabase.co",KEY="sb_publishable_WEpourxfk4IKga2XyxKucQ_hkmxuJnY";
+var sb=supabase.createClient(URL_,KEY,{auth:{persistSession:true,detectSessionInUrl:true}});
+var $=function(i){return document.getElementById(i)};
+var qs=new URLSearchParams(location.search),code=qs.get("c");
+try{if(code)sessionStorage.setItem("wc",code);else code=sessionStorage.getItem("wc")}catch(e){}
+if(code&&!/^[A-Za-z0-9]{10,32}$/.test(code))code=null;
+function show(v){["vNo","vLogin","vOk"].forEach(function(x){$(x).hidden=x!==v})}
+function err(t){var m=$("m");m.hidden=!t;m.textContent=t||""}
+function fr(e){var r=((e&&e.message)||"").toLowerCase();
+ if(/invalid login/.test(r))return"Email atau kata sandi salah.";
+ if(/not confirmed/.test(r))return"Email belum dikonfirmasi. Cek kotak masuk.";
+ if(/rate_limited|too many|rate limit/.test(r))return"Terlalu banyak percobaan. Tunggu sebentar.";
+ if(/duplicate|unique/.test(r))return"Kode ini sudah dipakai. Buka situs apa saja untuk memuat ulang.";
+ if(/failed to fetch|network/.test(r))return"Koneksi bermasalah. Coba lagi.";
+ return"Gagal tersambung. Coba lagi."}
+function connect(){
+ return sb.rpc("wifi_authorize",{p_code:code}).then(function(r){
+  if(r.error){err(fr(r.error));show("vLogin");return}
+  var d=new Date(r.data);
+  $("until").textContent="Aktif sampai "+d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+". Setelah itu atau saat konek ulang, masuk lagi.";
+  show("vOk");err("");
+  /* sesi login portal dibuang supaya konek berikutnya wajib login lagi */
+  return sb.auth.signOut({scope:"local"});
+ });
+}
+$("f").onsubmit=function(ev){ev.preventDefault();err("");$("b").disabled=true;
+ sb.auth.signInWithPassword({email:$("e").value.trim(),password:$("p").value}).then(function(r){
+  $("b").disabled=false;
+  if(r.error)return err(fr(r.error));
+  return connect();
+ })};
+$("bg").onclick=function(){sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+"/"}})};
+$("bo").onclick=function(){sb.rpc("wifi_logout",{p_code:code}).then(function(){try{sessionStorage.removeItem("wc")}catch(e){}$("until").textContent="Sesi diakhiri.";$("bo").hidden=true})};
+if(!code){show("vNo")}
+else sb.auth.getSession().then(function(r){if(r.data.session)connect();else show("vLogin")});
+</script></body></html>
