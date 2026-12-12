@@ -71,24 +71,12 @@ h3{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:v
  </section>
  <section id="vLogin" hidden>
   <h1>WiFi Gratis</h1>
-  <p>Masuk dengan akun GoWithDME untuk memakai internet. Tidak perlu sandi WiFi.</p>
-  <form id="f">
-   <label for="e">Email</label><input id="e" type="email" autocomplete="email" required>
-   <label for="p">Kata sandi</label><input id="p" type="password" autocomplete="current-password" required>
-   <label class="ck"><input id="ag" type="checkbox" required> <span>Saya setuju dengan <a href="https://gowithdme.com/id/terms" target="_blank" rel="noopener">Syarat</a> dan <a href="https://gowithdme.com/id/privacy" target="_blank" rel="noopener">Kebijakan Privasi</a> GoWithDME. Email akun dicatat bersama waktu sambung WiFi untuk keamanan jaringan.</span></label>
-   <button id="b">Masuk &amp; sambungkan</button>
-  </form>
-  <button class="g" id="bg" type="button">Masuk dengan Google</button>
-  <p style="margin:14px 0 0">Belum punya akun? <a href="https://gowithdme.com/id/login" target="_blank" rel="noopener">Daftar di GoWithDME</a>, buka email konfirmasi (Gmail, Yahoo, Outlook bisa dibuka gratis di WiFi ini), lalu kembali ke sini.</p>
+  <p>Login dengan akun GoWithDME untuk memakai internet. Tidak perlu sandi WiFi. Login sekali, akunmu juga langsung aktif di gowithdme.com.</p>
+  <label class="ck"><input id="ag" type="checkbox"> <span>Saya setuju dengan <a href="https://gowithdme.com/id/terms" target="_blank" rel="noopener">Syarat</a> dan <a href="https://gowithdme.com/id/privacy" target="_blank" rel="noopener">Kebijakan Privasi</a> GoWithDME. Email akun dicatat bersama waktu sambung WiFi untuk keamanan jaringan.</span></label>
+  <button id="go" type="button" disabled>Login untuk akses gratis</button>
+  <p style="margin:14px 0 0">Belum punya akun? Daftar lewat tombol di atas. Untuk konfirmasi email, Gmail, Yahoo, dan Outlook bisa dibuka gratis di WiFi ini. Login lewat Google atau email paling lancar di WiFi ini.</p>
  </section>
- <section id="vOk" hidden>
-  <div class="big">✓</div>
-  <h1 style="text-align:center">Terhubung</h1>
-  <p id="until" style="text-align:center"></p>
-  <button class="g" id="bo" type="button">Putuskan sekarang</button>
- </section>
- <div class="msg" id="m" role="alert" hidden></div>
-</main>
+ </main>
 </aside>
 <details id="eco" class="eco"><summary><span><b>Ekosistem GoWithDME</b><small>Artis, blog, AI, search, browser, docs, template. Gratis tanpa login</small></span></summary><div class="ecob">
 <div class="grid">
@@ -111,44 +99,19 @@ h3{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:v
 </div>
 <p class="cp">© GoWithDME · Jurkon Studio · <a href="https://gowithdme.com/id/privacy" target="_blank" rel="noopener">Privasi</a> · <a href="https://gowithdme.com/id/terms" target="_blank" rel="noopener">Syarat</a></p>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-var URL_="https://jhqkylnqvhrljpaknjcg.supabase.co",KEY="sb_publishable_WEpourxfk4IKga2XyxKucQ_hkmxuJnY";
-var sb=supabase.createClient(URL_,KEY,{auth:{persistSession:true,detectSessionInUrl:true}});
 var $=function(i){return document.getElementById(i)};
 var qs=new URLSearchParams(location.search),code=qs.get("c");
 try{if(code)sessionStorage.setItem("wc",code);else code=sessionStorage.getItem("wc")}catch(e){}
 if(code&&!/^[A-Za-z0-9]{10,32}$/.test(code))code=null;
-function show(v){["vNo","vLogin","vOk"].forEach(function(x){$(x).hidden=x!==v})}
-function err(t){var m=$("m");m.hidden=!t;m.textContent=t||""}
-function fr(e){var r=((e&&e.message)||"").toLowerCase();
- if(/invalid login/.test(r))return"Email atau kata sandi salah.";
- if(/not confirmed/.test(r))return"Email belum dikonfirmasi. Cek kotak masuk.";
- if(/rate_limited|too many|rate limit/.test(r))return"Terlalu banyak percobaan. Tunggu sebentar.";
- if(/duplicate|unique/.test(r))return"Kode ini sudah dipakai. Buka situs apa saja untuk memuat ulang.";
- if(/failed to fetch|network/.test(r))return"Koneksi bermasalah. Coba lagi.";
- return"Gagal tersambung. Coba lagi."}
-function connect(){
- return sb.rpc("wifi_authorize",{p_code:code}).then(function(r){
-  if(r.error){err(fr(r.error));show("vLogin");return}
-  var d=new Date(r.data);
-  $("until").textContent="Aktif sampai "+d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+". Setelah itu atau saat konek ulang, masuk lagi.";
-  show("vOk");err("");
-  /* sesi login portal dibuang supaya konek berikutnya wajib login lagi */
-  return sb.auth.signOut({scope:"local"});
- });
-}
-$("f").onsubmit=function(ev){ev.preventDefault();err("");$("b").disabled=true;
- sb.auth.signInWithPassword({email:$("e").value.trim(),password:$("p").value}).then(function(r){
-  $("b").disabled=false;
-  if(r.error)return err(fr(r.error));
-  return connect();
- })};
-$("bg").onclick=function(){if(!$("ag").checked){err("Centang persetujuan Syarat dan Privasi dulu.");return}try{sessionStorage.setItem("wag","1")}catch(e){}sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+"/"}})};
-$("bo").onclick=function(){sb.rpc("wifi_logout",{p_code:code}).then(function(){try{sessionStorage.removeItem("wc")}catch(e){}$("until").textContent="Sesi diakhiri.";$("bo").hidden=true})};
-if(!code){show("vNo")}
-else sb.auth.getSession().then(function(r){if(r.data.session)connect();else show("vLogin")});
-
+function show(v){["vNo","vLogin"].forEach(function(x){$(x).hidden=x!==v})}
+if(!code)show("vNo");else show("vLogin");
+if($("ag"))$("ag").onchange=function(){$("go").disabled=!this.checked};
+if($("go"))$("go").onclick=function(){
+  if(!$("ag").checked||!code)return;
+  /* login memakai halaman login situs utama; sesudahnya /id/wifi mengesahkan kode ini */
+  location.href="https://gowithdme.com/id/login?next="+encodeURIComponent("wifi?c="+code);
+};
 
 try{if(matchMedia("(min-width:900px)").matches)document.getElementById("eco").open=true}catch(e){}
 </script></body></html>
