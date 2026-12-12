@@ -32,3 +32,7 @@ sudo bash install.sh
 sudo journalctl -u wifi-gateway -f     # lihat log
 sudo systemctl restart wifi-gateway    # setelah mengubah .env: salin ulang lewat install.sh
 ```
+
+## Peta situs gratis (halaman utama portal)
+Di bawah form login, `index.html` menampilkan footer/peta situs yang bisa dibuka tanpa login: tautan halaman utama, alat, bantuan, subdomain (blog, artis, docs, browser, ai, template), serta kota, event terdekat, dan blog terbaru yang dibaca langsung dari Supabase (RLS anon: `cities`, `events` status published, `blog_posts` status published). Tidak ada tabel atau SQL baru.
+Walled garden agen sudah mencakup `gowithdme.com` beserta semua subdomainnya (cocok akhiran), jadi tautan itu terbuka gratis. Gambar poster tidak dimuat di portal karena hostnya bisa di luar daftar; tautan event membuka situs utama.
