@@ -50,6 +50,13 @@ button.g{background:transparent;color:var(--fg);border:1px solid var(--line)}but
 h3{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .smfull{display:block;margin-top:20px;text-align:center;padding:13px;border-radius:12px;background:var(--acc);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
 .cp{text-align:center;font-size:12px;color:var(--mut);margin:20px 0 24px}
+.eco{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.eco>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;min-height:56px}
+.eco>summary::-webkit-details-marker{display:none}
+.eco>summary b{display:block;font-size:16px}.eco>summary small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.eco>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .2s}
+.eco[open]>summary::after{transform:rotate(-135deg)}
+.ecob{padding:0 20px 20px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.it{transition:none}}
 </style></head><body>
@@ -83,8 +90,7 @@ h3{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:v
  <div class="msg" id="m" role="alert" hidden></div>
 </main>
 </aside>
-<section aria-label="Ekosistem GoWithDME">
-<div class="sec"><h2>Ekosistem GoWithDME</h2><p>Semua situs ini gratis dibuka, tanpa login WiFi.</p></div>
+<details id="eco" class="eco"><summary><span><b>Ekosistem GoWithDME</b><small>Artis, blog, AI, search, browser, docs, template. Gratis tanpa login</small></span></summary><div class="ecob">
 <div class="grid">
 <a class="it" href="https://gowithdme.com/id/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🏠</span><span><b>GoWithDME</b><small>Portal konser, festival &amp; naik gunung</small><u>gowithdme.com/id</u></span></a>
 <a class="it" href="https://artis.gowithdme.com/id/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🎤</span><span><b>Artis</b><small>Jadwal konser per artis</small><u>artis.gowithdme.com/id</u></span></a>
@@ -100,7 +106,7 @@ h3{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:v
 <div class="blk"><h3>Alat gratis</h3><ul class="chips"><li><a href="https://gowithdme.com/id/alat" target="_blank" rel="noopener">Semua alat</a></li><li><a href="https://gowithdme.com/id/alat-suhu" target="_blank" rel="noopener">Cuaca &amp; suhu</a></li><li><a href="https://gowithdme.com/id/alat-patungan" target="_blank" rel="noopener">Patungan</a></li><li><a href="https://gowithdme.com/id/alat-packing" target="_blank" rel="noopener">Packing</a></li><li><a href="https://gowithdme.com/id/alat-ransel" target="_blank" rel="noopener">Ransel</a></li><li><a href="https://gowithdme.com/id/alat-logistik" target="_blank" rel="noopener">Logistik</a></li></ul></div>
 <div class="blk"><h3>Bantuan</h3><ul class="chips"><li><a href="https://gowithdme.com/id/about" target="_blank" rel="noopener">Tentang</a></li><li><a href="https://gowithdme.com/id/bantuan" target="_blank" rel="noopener">Bantuan</a></li><li><a href="https://gowithdme.com/id/privacy" target="_blank" rel="noopener">Privasi</a></li><li><a href="https://gowithdme.com/id/terms" target="_blank" rel="noopener">Syarat</a></li><li><a href="https://gowithdme.com/id/copyright" target="_blank" rel="noopener">Hak cipta</a></li></ul></div>
 <a class="smfull" href="https://gowithdme.com/id/sitemap" target="_blank" rel="noopener">Buka peta situs lengkap →</a>
-</section>
+</div></details>
 </div>
 <p class="cp">© GoWithDME · Jurkon Studio · <a href="https://gowithdme.com/id/privacy" target="_blank" rel="noopener">Privasi</a> · <a href="https://gowithdme.com/id/terms" target="_blank" rel="noopener">Syarat</a></p>
 </div>
@@ -142,4 +148,6 @@ $("bo").onclick=function(){sb.rpc("wifi_logout",{p_code:code}).then(function(){t
 if(!code){show("vNo")}
 else sb.auth.getSession().then(function(r){if(r.data.session)connect();else show("vLogin")});
 
+
+try{if(matchMedia("(min-width:900px)").matches)document.getElementById("eco").open=true}catch(e){}
 </script></body></html>
