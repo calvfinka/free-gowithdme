@@ -9,7 +9,7 @@ const C = {
   portalIp: E.PORTAL_IP, portalUrl: E.PORTAL_URL || "https://free.gowithdme.com",
   upstream: E.UPSTREAM_DNS || "1.1.1.1", idleMs: (+E.IDLE_MINUTES || 10) * 60000,
   allowIps: list(E.ALWAYS_ALLOW_IPS),
-  wall: list(E.WALLED_GARDEN || "free.gowithdme.com,gowithdme.com,supabase.co,cdn.jsdelivr.net,accounts.google.com,gstatic.com,googleapis.com"),
+  wall: list(E.WALLED_GARDEN || "free.gowithdme.com,gowithdme.com,supabase.co,cdn.jsdelivr.net,accounts.google.com,gstatic.com,googleapis.com,gmail.com,google.com,googleusercontent.com,yahoo.com,yimg.com,outlook.com,live.com,office.com,office365.com,microsoft.com,microsoftonline.com,msftauth.net"),
 };
 if (!C.sb || !C.key || !C.secret || !C.portalIp) { console.error("Isi .env dulu (lihat .env.example)"); process.exit(1); }
 

@@ -33,6 +33,9 @@ sudo journalctl -u wifi-gateway -f     # lihat log
 sudo systemctl restart wifi-gateway    # setelah mengubah .env: salin ulang lewat install.sh
 ```
 
-## Peta situs gratis (halaman utama portal)
-Di bawah form login, `index.html` menampilkan footer/peta situs yang bisa dibuka tanpa login: tautan halaman utama, alat, bantuan, subdomain (blog, artis, docs, browser, ai, template), serta kota, event terdekat, dan blog terbaru yang dibaca langsung dari Supabase (RLS anon: `cities`, `events` status published, `blog_posts` status published). Tidak ada tabel atau SQL baru.
-Walled garden agen sudah mencakup `gowithdme.com` beserta semua subdomainnya (cocok akhiran), jadi tautan itu terbuka gratis. Gambar poster tidak dimuat di portal karena hostnya bisa di luar daftar; tautan event membuka situs utama.
+## Header & ekosistem gratis
+Header berlogo GoWithDME (DME oranye `#E4501A`). Di HP: banner, form login, lalu kartu ekosistem berurutan. Di desktop (>=900px): form login menempel di kiri, kartu ekosistem di kanan. Kartu: situs utama, artis, blog, AI, search, browser, docs, template, developer, plus chip halaman situs utama dan tombol ke `gowithdme.com/id/sitemap`. Tidak ada kueri Supabase di footer. Walled garden agen mencakup `gowithdme.com` dan semua subdomainnya. Subdomain admin sengaja tidak ditampilkan.
+
+## Konfirmasi email & persetujuan
+- Walled garden bawaan kini juga membuka Gmail, Yahoo, dan Outlook agar pendaftar baru bisa membuka email konfirmasi sebelum WiFi aktif. Email domain lain (mis. email kantor) belum tercakup: tambahkan lewat `WALLED_GARDEN` di `.env` (nilai itu MENGGANTI daftar bawaan, jadi salin seluruh daftar dari `agent.mjs`). Setelah mengubah agent, jalankan ulang `sudo bash install.sh`.
+- Form login mewajibkan centang persetujuan Syarat dan Privasi (tautan ke situs utama). Pastikan halaman privasi gowithdme.com menyebut pencatatan email dan waktu sambung WiFi.
