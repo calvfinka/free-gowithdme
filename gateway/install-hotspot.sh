@@ -66,7 +66,7 @@ table inet wifigw {
   }
   chain fwd { type filter hook forward priority filter;
     iifname "$IF" meta nfproto ipv6 drop
-    iifname "$IF" ip daddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16 } drop
+    iifname "$IF" ip daddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16, 100.64.0.0/10 } drop
     iifname "$IF" meta l4proto { tcp, udp } th dport { 53, 853 } drop
   }
   chain in { type filter hook input priority filter;

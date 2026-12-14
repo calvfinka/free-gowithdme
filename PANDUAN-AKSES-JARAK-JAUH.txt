@@ -1,0 +1,26 @@
+AKSES ROUTER RUMAH DARI JARAK JAUH
+==================================
+Cara: Tailscale (VPN pribadi gratis, sampai 3 pengguna). Gateway yang sudah
+menyala terus berfungsi sebagai "pintu" ke jaringan rumah. Tidak perlu buka
+port, DDNS, atau IP publik di router, jadi aman dari scan internet.
+
+"Login dulu": akses ini hanya bisa dipakai setelah login akun Tailscale
+(bisa pakai Google + 2FA). Orang yang tidak login tidak bisa melihat router sama sekali.
+Tamu WiFi gratis tetap harus login ke gowithdme.com, dan tetap tidak bisa
+menyentuh router, jaringan rumah, maupun Tailscale.
+
+PASANG (di perangkat gateway)
+  cd gateway
+  sudo bash install-remote.sh
+Lalu ikuti 3 langkah yang tampil di layar (setujui route di admin Tailscale).
+
+PAKAI
+  Nyalakan Tailscale di HP/laptop, buka http://192.168.x.1 (alamat router).
+  Bisa juga SSH/RDP ke komputer lain di rumah lewat IP lokalnya.
+
+JANGAN
+  - Jangan buka port admin router (80/8080/443/23) ke internet.
+  - Ganti sandi admin router bawaan.
+
+PENTING: jalankan ulang "sudo bash install-hotspot.sh" TIDAK perlu; install-remote.sh
+sudah menambal firewall tamu. Instalasi baru dari install-hotspot.sh versi ini sudah aman.
