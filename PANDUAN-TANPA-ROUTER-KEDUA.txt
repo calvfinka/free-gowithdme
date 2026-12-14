@@ -1,0 +1,50 @@
+WIFI GRATIS free.gowithdme.com TANPA ROUTER KE-2
+================================================
+Susunan:
+  Internet -> MODEM --(WiFi keluarga, tidak diubah)
+                \--kabel LAN--> GATEWAY --(WiFi "GoWithDME Free")--> tamu
+
+1. YANG DIBUTUHKAN
+  - Raspberry Pi 3/4/5, atau mini PC / laptop lama yang punya kartu WiFi
+    dengan mode AP. STB bekas: belum tentu bisa, tergantung drivernya.
+  - Debian atau Raspberry Pi OS (Ubuntu juga bisa).
+  - Kabel LAN ke modem (WAJIB, internet tidak boleh lewat WiFi).
+  Tidak perlu akses teknisi modem, ubah DNS, atau router tambahan.
+
+2. RAHASIA GATEWAY
+  Pakai rahasia yang sudah disimpan. Kalau hilang, buat baru:
+     openssl rand -hex 24
+  Lalu di Supabase SQL Editor:
+     update public.wifi_settings
+     set value = encode(sha256(convert_to('RAHASIA_BARU','UTF8')),'hex')
+     where key = 'gateway_hash';
+
+3. PASANG
+  - Salin folder "gateway" ke perangkat (flashdisk atau scp).
+  - cd gateway
+  - cp .env.example .env
+  - nano .env   -> isi GATEWAY_SECRET. PORTAL_IP tetap 10.42.0.1,
+                   ALWAYS_ALLOW_IPS kosong.
+  - sudo bash install-hotspot.sh
+  Kartu WiFi bukan wlan0?  cek "ip link", lalu:
+     sudo WIFI_IFACE=nama_kartu bash install-hotspot.sh
+
+4. UJI DARI HP
+  a. Sambung ke "GoWithDME Free". Popup login seharusnya muncul
+     (kalau tidak, buka neverssl.com).
+  b. Sebelum login: gowithdme.com terbuka, YouTube tidak.
+  c. Login, tunggu beberapa detik, YouTube terbuka.
+  d. Buka alamat modem (192.168.x.1): harus GAGAL.
+  e. Restart perangkat, pastikan WiFi muncul lagi.
+
+5. KALAU BERMASALAH (kirim hasilnya ke Claude)
+  sudo systemctl status wifigw-net hostapd dnsmasq wifi-gateway
+  sudo journalctl -u hostapd -u wifi-gateway -n 50
+
+6. MEMATIKAN HOTSPOT
+  sudo systemctl disable --now wifi-gateway hostapd dnsmasq wifigw-net
+  sudo nft delete table inet wifigw
+
+CATATAN
+  - Jangkauan WiFi Raspberry Pi kecil. Taruh dekat tempat tamu.
+  - Pembatas berbasis DNS: VPN atau DoH masih bisa melewatinya.

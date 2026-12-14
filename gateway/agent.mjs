@@ -13,6 +13,8 @@ const C = {
 };
 if (!C.sb || !C.key || !C.secret || !C.portalIp) { console.error("Isi .env dulu (lihat .env.example)"); process.exit(1); }
 
+// alamat cek internet Android: sengaja TIDAK digratiskan agar popup login muncul
+const probes = ["connectivitycheck.gstatic.com", "connectivitycheck.android.com", "clients3.google.com"];
 const clients = new Map(); // ip -> { code, exp, last }
 const newCode = () => randomBytes(8).toString("hex");
 const get = (ip) => { let c = clients.get(ip); if (!c) clients.set(ip, (c = { code: newCode(), exp: 0, last: 0 })); return c; };
@@ -35,7 +37,7 @@ sock.on("message", (msg, r) => {
   try {
     if (msg.length < 17) return;
     const q = parse(msg), c = get(r.address);
-    const walled = C.wall.some((d) => q.name === d || q.name.endsWith("." + d));
+    const walled = !probes.includes(q.name) && C.wall.some((d) => q.name === d || q.name.endsWith("." + d));
     if (C.allowIps.includes(r.address) || walled || open(c)) {
       if (open(c)) c.last = Date.now();
       return forward(msg, r);

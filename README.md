@@ -1,5 +1,7 @@
 # free.gowithdme.com — onboarding WiFi rumahan
 
+> **Tanpa router ke-2:** ikuti `PANDUAN-TANPA-ROUTER-KEDUA.txt` (`gateway/install-hotspot.sh`). Bagian router TP-Link di bawah tidak diperlukan.
+
 Alur: HP tersambung ke WiFi terbuka → DNS agen mengarahkan ke portal → login akun GoWithDME → portal memanggil `wifi_authorize` → agen mendeteksi sesi dan membuka DNS untuk HP itu. Sesi habis setelah 120 menit atau idle 10 menit; konek ulang wajib login lagi.
 
 ## 1. Portal (GitHub Pages)

@@ -1,0 +1,42 @@
+LANGKAH MUDAH: WIFI GRATIS TANPA ROUTER KE-2
+============================================
+SIAPKAN
+  [ ] Raspberry Pi / mini PC / laptop lama yang punya WiFi
+  [ ] Sudah terpasang Raspberry Pi OS atau Debian
+  [ ] Kabel LAN
+  [ ] GATEWAY_SECRET (rahasia yang disimpan)
+  [ ] Flashdisk berisi folder "gateway"
+
+LANGKAH
+  1. Colok kabel LAN dari modem ke perangkat. Nyalakan.
+
+  2. Salin folder "gateway" dari flashdisk ke perangkat.
+
+  3. Buka Terminal di dalam folder "gateway".
+
+  4. Ketik:
+       cp .env.example .env
+       nano .env
+     Ganti ISI_DARI_FILE_.env (setelah GATEWAY_SECRET=) dengan rahasia kakak.
+     Simpan: Ctrl+O, Enter, Ctrl+X.
+
+  5. Ketik:
+       sudo bash install-hotspot.sh
+     Tunggu sampai muncul "Selesai".
+
+  6. Di HP, sambung ke WiFi "GoWithDME Free", login, coba buka YouTube.
+
+SELESAI. Perangkat harus tetap menyala.
+
+LUPA RAHASIA?
+  Buat teks acak panjang baru, simpan, lalu jalankan di Supabase
+  SQL Editor (ganti RAHASIA_BARU):
+    update public.wifi_settings
+    set value = encode(sha256(convert_to('RAHASIA_BARU','UTF8')),'hex')
+    where key = 'gateway_hash';
+
+ADA MASALAH?
+  Ketik ini, lalu kirim hasilnya ke Claude:
+    sudo journalctl -u hostapd -u wifi-gateway -n 50
+
+Penjelasan lengkap: PANDUAN-TANPA-ROUTER-KEDUA.txt

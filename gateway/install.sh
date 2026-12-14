@@ -25,6 +25,7 @@ if systemctl is-active --quiet systemd-resolved 2>/dev/null; then
   mkdir -p /etc/systemd/resolved.conf.d
   printf '[Resolve]\nDNSStubListener=no\n' > /etc/systemd/resolved.conf.d/wifigw.conf
   systemctl restart systemd-resolved
+  ln -sf /run/systemd/resolve/resolv.conf /etc/resolv.conf
 fi
 
 # 3. Pasang file
@@ -38,7 +39,8 @@ chmod 750 /opt/wifi-gateway; chmod 640 /opt/wifi-gateway/.env
 # 4. Layanan
 sed "s|NODE_BIN|$NODE_BIN|" wifi-gateway.service > /etc/systemd/system/wifi-gateway.service
 systemctl daemon-reload
-systemctl enable --now wifi-gateway
+systemctl enable wifi-gateway
+systemctl restart wifi-gateway
 sleep 2
 systemctl --no-pager --lines=8 status wifi-gateway || true
 echo
