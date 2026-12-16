@@ -31,7 +31,7 @@ fi
 # 3. Pasang file
 id wifigw >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/sbin/nologin wifigw
 mkdir -p /opt/wifi-gateway
-cp agent.mjs /opt/wifi-gateway/agent.mjs
+cp agent.mjs lib.mjs /opt/wifi-gateway/
 cp .env /opt/wifi-gateway/.env
 chown -R root:wifigw /opt/wifi-gateway
 chmod 750 /opt/wifi-gateway; chmod 640 /opt/wifi-gateway/.env

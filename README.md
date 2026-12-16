@@ -45,3 +45,10 @@ Header berlogo GoWithDME (DME oranye `#E4501A`). Di HP: banner, form login, lalu
 ## Alur login (versi login situs utama)
 Portal tidak lagi punya form sendiri. Tombol "Login untuk akses gratis" membuka `gowithdme.com/id/login?next=wifi?c=KODE`. Setelah login (Passkey, Google, email, dst.), `auth.js` mengarahkan ke `gowithdme.com/id/wifi?c=KODE`, halaman tulisan tangan di repo utama (`id/wifi.html`) yang memanggil `wifi_authorize`. Agen gateway lalu membuka DNS untuk IP HP itu. Akun tetap login di gowithdme.com.
 Catatan: tombol login Facebook/Discord/GitHub/Spotify dan WhatsApp butuh domain luar yang TIDAK ada di walled garden, jadi sebelum WiFi aktif tombol itu gagal. Pakai Passkey, Google, atau email. Membuka domain itu berarti situsnya ikut gratis tanpa login.
+
+## Panel Admin: pantau, tindakan, iklan (v2)
+Lihat `UPDATE-V2.txt` untuk urutan pasang. Ringkasnya: `supabase/wifi_admin.sql` (tabel + fungsi), `gateway/agent.mjs` + `gateway/lib.mjs` (melapor tiap 10 detik lewat `wifi_gateway_sync` dan menjalankan aturan admin), dan tab **WiFi Gratis** di repo admin (Langsung, Riwayat, Aturan, Iklan; khusus pemilik).
+- Perangkat terdeteksi dari `iw dev wlan0 station dump` (MAC, sinyal, byte) dan DHCP `/var/lib/misc/dnsmasq.leases` (IP, nama HP). Variabel opsional `WIFI_IFACE`, `LEASES_FILE`.
+- Tindakan admin lewat database: putuskan = mengakhiri sesi (agen memutus dalam ±3 detik), blokir MAC/domain = dikirim ke agen pada sinkronisasi berikutnya (±10 detik), blokir akun juga menolak `wifi_authorize` (galat `blocked`).
+- Iklan portal: tabel `wifi_ads`, tempat `top` dan `login`, dibaca portal dari view `wifi_ads_live`, hitungan tayang/klik lewat `wifi_ad_event` (Do Not Track dihormati).
+- Uji: `node tests/wifi-lib.test.mjs`.

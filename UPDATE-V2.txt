@@ -1,0 +1,34 @@
+UPDATE V2: PANTAU PERANGKAT, TINDAKAN ADMIN, DAN IKLAN PORTAL
+=============================================================
+Yang baru
+  - Panel Admin > WiFi Gratis (khusus pemilik): perangkat tersambung secara langsung (akun, nama HP, MAC, IP,
+    sinyal, unduh/unggah, sisa sesi, situs yang dibuka), riwayat sesi, kejadian, grafik 14 hari.
+  - Tindakan dari panel: putuskan sesi, putuskan semua, perpanjang/kurangi sesi, blokir perangkat (MAC), blokir akun,
+    blokir domain, gratiskan domain, ubah durasi sesi / batas diam / lama simpan riwayat.
+  - Iklan di halaman login WiFi (atas halaman dan bawah form login): tambah, ubah, jadwalkan, nonaktifkan dari panel,
+    lengkap dengan jumlah tayang dan klik.
+
+URUTAN PASANG (jangan dibalik)
+  1. Supabase SQL Editor: jalankan supabase/wifi_admin.sql  (aman diulang; wifi.sql lama tidak perlu dijalankan lagi)
+  2. Repo free-gowithdme: timpa file dari zip ini, commit, push  (portal GitHub Pages ikut ter-update)
+  3. Di perangkat gateway: salin folder gateway yang baru, lalu
+         cd gateway && sudo bash install.sh
+     (.env lama tetap dipakai; tidak perlu diubah)
+  4. Cek:  sudo journalctl -u wifi-gateway -n 20
+     Harus ada "DNS aktif" dan TIDAK ada "sync gagal 404". Kalau 404 berarti langkah 1 belum dijalankan.
+  5. Panel Admin > WiFi Gratis: status "Online". Sambungkan HP ke "GoWithDME Free", login, perangkat muncul.
+
+YANG DICATAT (jelaskan di halaman Privasi gowithdme.com)
+  Akun, perangkat (MAC, IP, nama DHCP), waktu sambung, jumlah data, jumlah permintaan DNS, dan ringkasan NAMA DOMAIN
+  yang dibuka selama sesi login (mis. "youtube.com 120x"). Tidak ada isi halaman, kata sandi, atau waktu per permintaan.
+  Sebelum login tidak ada nama domain yang dicatat. Riwayat dihapus otomatis setelah 30 hari (bisa diubah di panel).
+  Bila ingin berhenti mencatat nama domain: Aturan > matikan "Catat situs yang dibuka".
+
+BATASAN
+  - Hanya perangkat di WiFi "GoWithDME Free" (hotspot buatan gateway). WiFi keluarga tidak lewat gateway, jadi tidak terpantau.
+  - Nama domain terbaca karena pembatas berbasis DNS. HP yang memakai DNS pribadi / DoH / VPN tidak muncul domainnya
+    (tetap terlihat sebagai perangkat dengan jumlah data).
+  - Unduh/unggah dihitung per HP dari kartu WiFi gateway, sejak sesi login dibuka.
+  - Blokir perangkat memakai alamat MAC. HP modern bisa memakai MAC acak per WiFi: bila pemilik mengganti, blokir akun
+    lebih kuat.
+  - Tautan iklan: domainnya ikut dibuka di DNS (bisa dimatikan di Aturan) supaya bisa diketuk sebelum login.
