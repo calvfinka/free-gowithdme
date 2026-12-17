@@ -16,7 +16,7 @@ const C = {
   upstream: E.UPSTREAM_DNS || "1.1.1.1", idleMs: (+E.IDLE_MINUTES || 10) * 60000,
   allowIps: list(E.ALWAYS_ALLOW_IPS),
   iface: E.WIFI_IFACE || "wlan0", leasesFile: E.LEASES_FILE || "/var/lib/misc/dnsmasq.leases",
-  wall: list(E.WALLED_GARDEN || "free.gowithdme.com,gowithdme.com,supabase.co,cdn.jsdelivr.net,accounts.google.com,gstatic.com,googleapis.com,gmail.com,google.com,googleusercontent.com,yahoo.com,yimg.com,outlook.com,live.com,office.com,office365.com,microsoft.com,microsoftonline.com,msftauth.net"),
+  wall: list(E.WALLED_GARDEN || "free.gowithdme.com,gowithdme-proxy.calvfinka.workers.dev,gowithdme.com,supabase.co,cdn.jsdelivr.net,accounts.google.com,gstatic.com,googleapis.com,gmail.com,google.com,googleusercontent.com,yahoo.com,yimg.com,outlook.com,live.com,office.com,office365.com,microsoft.com,microsoftonline.com,msftauth.net"),
   // dari Panel Admin (diperbarui tiap sinkronisasi):
   logDomains: true, blockMacs: new Set(), blockDomains: [], allowDomains: [],
 };

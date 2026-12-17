@@ -1,0 +1,38 @@
+AKSES GRATIS TANPA LOGIN: SEARCH + BROWSER DI free.gowithdme.com
+================================================================
+Alamat baru (semua di repo ini, GitHub Pages):
+  free.gowithdme.com/gratis/    halaman gabungan: satu kotak cari
+  free.gowithdme.com/search/    pencarian event, artis, blog GoWithDME (data lokal, jalan tanpa login)
+  free.gowithdme.com/browser/   browser lewat proxy Cloudflare Worker
+
+Cara kerja: ketik kata kunci -> hasil Search. Ketik alamat situs (mis. wikipedia.org) -> terbuka di Browser lewat proxy.
+Karena Worker yang mengambil halamannya, tamu yang belum login hanya perlu DNS ke free.gowithdme.com dan host Worker.
+
+URUTAN PASANG (jangan dibalik)
+  1. WORKER (sekali saja): ALLOWED_ORIGINS di browser-worker/wrangler.toml sudah memuat free.gowithdme.com.
+         cd browser-worker
+         npx wrangler@latest deploy
+     Tanpa langkah ini browser di free.gowithdme.com menolak membuka situs.
+  2. REPO: salin isi zip ini ke repo free-gowithdme (timpa), commit, push. Tunggu Pages 1-2 menit.
+     (gateway/.env TIDAK ada di zip; .env di perangkat gateway tidak perlu diubah.)
+  3. GATEWAY: salin gateway/agent.mjs yang baru ke perangkat, lalu  cd gateway && sudo bash install.sh
+     Isi baru: host gowithdme-proxy.calvfinka.workers.dev ikut daftar gratis bawaan.
+     Kalau .env berisi WALLED_GARDEN, daftar itu MENGGANTI bawaan: tambahkan host itu ke sana,
+     atau tambahkan lewat Panel Admin > WiFi Gratis > "gratiskan domain".
+  4. UJI dari HP yang tersambung ke "GoWithDME Free" dan BELUM login:
+       - buka free.gowithdme.com/gratis, cari "konser": hasil muncul
+       - ketik wikipedia.org: terbuka di Browser
+       - buka situs lain di luar browser (mis. youtube.com di tab biasa): tetap diarahkan ke login
+
+YANG PERLU DIKETAHUI
+  - Proxy = akses web terbuka untuk tamu anonim (tanpa login). Kendali isinya hanya daftar blokir/peringatan:
+    Panel Admin > Statistik > Moderasi. Isi daftar blokir sebelum dibuka luas, dan pantau Statistik > Browser.
+  - Batas pemakaian Worker (60 halaman/menit per IP) dihitung per IP publik. Semua tamu WiFi rumah memakai
+    IP publik yang sama, jadi batas itu DIBAGI seluruh tamu. Naikkan limit di browser-worker/wrangler.toml bila perlu.
+  - Tamu hanya bisa memakai mode Proxy (mode Langsung diblokir DNS). Situs berat (login, video, WebSocket) bisa rusak sebagian.
+  - Tab AI di Search dimatikan (AI_ENDPOINT kosong di search/js/config.js) agar tamu anonim tidak memakai kuota Worker AI;
+    jawaban memakai ringkasan lokal. Isi lagi bila ingin mengaktifkan.
+  - Data Search (search/data) disalin otomatis tiap 6 jam oleh .github/workflows/sync-search.yml.
+    Aktifkan: repo > Actions > izinkan workflow. Jalankan manual sekali lewat "Run workflow".
+  - Cek syarat layanan Cloudflare untuk Workers sebagai proxy, dan perbarui Kebijakan Privasi:
+    browser mencatat nama situs yang dibuka (tanpa isi halaman dan tanpa IP).

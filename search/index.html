@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>GWM Search — cari konser, festival, gunung, dan blog</title>
+<meta name="description" content="Mesin pencari GoWithDME: temukan konser, festival, pendakian, blog, dan komunitas dalam satu kolom.">
+<meta name="theme-color" content="#0E5A46"><meta name="color-scheme" content="light">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="robots" content="noindex">
+<link rel="search" type="application/opensearchdescription+xml" title="GWM Search" href="opensearch.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://jhqkylnqvhrljpaknjcg.supabase.co" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://search.gowithdme.com/#website", "url": "https://search.gowithdme.com/", "name": "GWM Search", "alternateName": "GoWithDME Search", "description": "Mesin pencari GoWithDME: temukan konser, festival, pendakian, blog, dan komunitas dalam satu kolom.", "inLanguage": "id", "publisher": {"@id": "https://gowithdme.com/#org"}, "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://search.gowithdme.com/?q={search_term_string}"}, "query-input": "required name=search_term_string"}}, {"@type": "Organization", "@id": "https://gowithdme.com/#org", "name": "GoWithDME", "url": "https://gowithdme.com/", "logo": "https://search.gowithdme.com/assets/icon-512.png", "sameAs": ["https://www.instagram.com/gowithdme"]}]}</script>
+<link rel="stylesheet" href="css/search.css?v=20261129">
+</head>
+<body>
+<a class="skip" href="#main">Lewati ke konten</a>
+
+<header class="top" id="top">
+  <div class="tb">
+    <div class="tl">
+      <button class="ib" id="menuBtn" type="button" aria-label="Buka menu" aria-controls="drawer" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="logo" href="./" id="logo" aria-label="GoWithDME Search, ke beranda"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="mk-bg" width="32" height="32" rx="7.5"/><path class="mk-g" d="M23.35 11.75A8.5 8.5 0 1 0 24.5 16"/><path class="mk-b" d="M16.5 16H24.5"/></svg><span class="w">GoWith<b>DME</b></span></a>
+    </div>
+    <nav class="tnav" aria-label="Navigasi utama">
+      <a href="https://gowithdme.com/id/event">Event</a>
+      <a href="https://gowithdme.com/id/gunung">Gunung</a>
+      <a href="https://gowithdme.com/id/komunitas">Komunitas</a>
+      <a href="https://blog.gowithdme.com/">Blog</a>
+      <a href="https://gowithdme.com/id/#deals">Promo &amp; Mitra</a>
+    </nav>
+    <div class="tr">
+      <button class="ib" id="newBtn" type="button" aria-label="Pencarian baru">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M18.4 3.6a1.8 1.8 0 0 1 2.5 2.5L12 15l-3.5.9.9-3.5z"/></svg>
+      </button>
+      <a class="tacc" href="https://gowithdme.com/id/login">Masuk</a>
+      <a class="btn line sm tcta" href="https://gowithdme.com/id/ajukan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Pasang Event</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true" inert>
+  <div class="dh">
+    <button class="dnew" id="newBtn2" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M18.4 3.6a1.8 1.8 0 0 1 2.5 2.5L12 15l-3.5.9.9-3.5z"/></svg>
+      Pencarian baru
+    </button>
+    <button class="ib" id="closeBtn" type="button" aria-label="Tutup menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="db">
+    <section>
+      <h2>Riwayat</h2>
+      <ul class="hist" id="hist"></ul>
+      <button class="lnk" id="clrHist" type="button" hidden>Hapus semua riwayat</button>
+    </section>
+    <section>
+      <h2>Jelajahi GoWithDME</h2>
+      <ul class="nav">
+        <li><a href="https://gowithdme.com/id/event">Semua event</a></li>
+        <li><a href="https://gowithdme.com/id/gunung">Naik gunung</a></li>
+        <li><a href="https://gowithdme.com/id/teman">Cari teman jalan</a></li>
+        <li><a href="https://gowithdme.com/id/komunitas">Komunitas</a></li>
+        <li><a href="https://blog.gowithdme.com/">Blog</a></li>
+        <li><a href="https://gowithdme.com/id/#deals">Promo &amp; Mitra</a></li>
+        <li><a href="https://ai.gowithdme.com/">GoWithDME AI</a></li>
+        <li><a href="https://gowithdme.com/id/ajukan">Pasang event</a></li>
+      </ul>
+    </section>
+  </div>
+  <div class="df">
+    <a class="login" href="https://gowithdme.com/id/login">Masuk ke GoWithDME</a>
+    <p><a href="https://gowithdme.com/id/bantuan">Bantuan</a> · <a href="https://gowithdme.com/id/privacy">Privasi</a> · <a href="https://gowithdme.com/id/terms">Syarat</a></p>
+    <p class="note">Riwayat hanya tersimpan di perangkat ini.</p>
+  </div>
+</aside>
+
+<main id="main" class="home" tabindex="-1">
+  <h1 class="hero"><span>Temukan</span> <span>jawaban</span> yang lebih <span>mendalam.</span></h1>
+  <form class="bar" id="fBig" role="search">
+    <textarea id="qBig" rows="2" placeholder="Tanyakan apa saja." autocomplete="off" aria-label="Cari" enterkeyhint="search"></textarea>
+    <button aria-label="Cari" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    <ul class="sug" id="sugBox" role="listbox" hidden></ul>
+  </form>
+  <ul class="ideas" id="ideas"></ul>
+</main>
+
+<main id="res" class="res" hidden tabindex="-1">
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Kategori hasil"></nav>
+  <div class="qb" id="qb"></div>
+  <section class="ai" id="ai" hidden aria-live="polite" aria-busy="false"></section>
+  <p class="count" id="cnt"></p>
+  <ol class="list" id="list"></ol>
+  <button class="more" id="more" type="button" hidden>Tampilkan lebih banyak</button>
+</main>
+
+<form class="composer" id="fSm" role="search" hidden>
+  <div class="bar">
+    <input id="qSm" type="search" placeholder="Tanyakan apa saja." autocomplete="off" enterkeyhint="search" aria-label="Cari lagi">
+    <button aria-label="Cari" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  </div>
+  <p class="note">Hasil dari data GoWithDME dan bisa tidak akurat.</p>
+</form>
+
+<footer class="foot" id="foot"><span>© <span id="year">2026</span> GoWithDME. Poster dan hak cipta milik penyelenggara. Hasil pencarian bisa tidak akurat.</span><nav aria-label="Tautan situs">
+<a href="https://gowithdme.com/id/about">Tentang</a>
+<a href="https://gowithdme.com/id/bantuan">Bantuan</a>
+<a href="https://blog.gowithdme.com">Blog</a>
+<a href="https://docs.gowithdme.com">Docs</a>
+<a href="https://artis.gowithdme.com/id/">Artis</a>
+<a href="https://template.gowithdme.com">Template</a>
+<a href="https://gowithdme.com/id/terms">Syarat</a>
+<a href="https://gowithdme.com/id/privacy">Privasi</a>
+<a href="https://gowithdme.com/id/copyright">Hak Cipta</a>
+<a href="https://gowithdme.com/id/bantuan#kontak">Kontak</a>
+<a href="https://gowithdme.com/sitemap.xml">Sitemap</a>
+<a class="foot-ig" href="https://www.instagram.com/gowithdme" target="_blank" rel="noopener" aria-label="Instagram GoWithDME" title="Instagram @gowithdme"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.9"/><path d="M17.3 6.7h.01"/></svg></a>
+</nav></footer>
+
+<script src="js/config.js?v=20261129"></script>
+<script src="js/engine.js?v=20261129"></script>
+<script src="js/md.js?v=20261129"></script>
+<script src="js/answer.js?v=20261129"></script>
+<script src="js/app.js?v=20261129"></script>
+</body>
+</html>

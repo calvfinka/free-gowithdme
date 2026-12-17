@@ -52,3 +52,6 @@ Lihat `UPDATE-V2.txt` untuk urutan pasang. Ringkasnya: `supabase/wifi_admin.sql`
 - Tindakan admin lewat database: putuskan = mengakhiri sesi (agen memutus dalam ±3 detik), blokir MAC/domain = dikirim ke agen pada sinkronisasi berikutnya (±10 detik), blokir akun juga menolak `wifi_authorize` (galat `blocked`).
 - Iklan portal: tabel `wifi_ads`, tempat `top` dan `login`, dibaca portal dari view `wifi_ads_live`, hitungan tayang/klik lewat `wifi_ad_event` (Do Not Track dihormati).
 - Uji: `node tests/wifi-lib.test.mjs`.
+
+## Akses gratis: Search + Browser
+Lihat PANDUAN-GRATIS-BROWSER-SEARCH.txt (halaman /gratis/, /search/, /browser/ dan Worker proxy).

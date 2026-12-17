@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" id="themeColor">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem("gwd.theme"))||"auto";var d=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){}})();</script>
+<title>Browser Online &amp; Tes Tampilan Web di Layar HP, Tablet, Desktop · GoWithDME</title>
+<meta name="description" content="Browser online gratis tanpa install: buka situs di dalam halaman dengan tab, bookmark, dan riwayat, lalu tes tampilan web di layar HP, tablet, dan desktop.">
+<link rel="canonical" href="https://browser.gowithdme.com/">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GWD Browser">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GoWithDME">
+<meta property="og:locale" content="id_ID">
+<meta property="og:url" content="https://browser.gowithdme.com/">
+<meta property="og:title" content="Browser GoWithDME: Browser Online &amp; Tes Tampilan Web">
+<meta property="og:description" content="Lihat situs di layar HP, tablet, dan desktop. Gratis, tanpa install.">
+<meta property="og:image" content="https://browser.gowithdme.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Browser GoWithDME: tes tampilan web di layar HP, tablet, dan desktop">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Browser GoWithDME: Browser Online &amp; Tes Tampilan Web">
+<meta name="twitter:description" content="Lihat situs di layar HP, tablet, dan desktop. Gratis, tanpa install.">
+<meta name="twitter:image" content="https://browser.gowithdme.com/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Browser GoWithDME","url":"https://browser.gowithdme.com/","description":"Browser online untuk membuka situs dan tes tampilan web di layar HP, tablet, dan desktop.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"id","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},"publisher":{"@type":"Organization","name":"GoWithDME","url":"https://gowithdme.com/"}}</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/browser.css">
+</head>
+<body>
+
+<!-- Ikon (SVG sprite) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+    <symbol id="i-fwd" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+    <symbol id="i-reload" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 4v5h-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7z"/></symbol>
+    <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v6H4V6h6"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v5h5M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#stage">Lompat ke halaman</a>
+
+<div class="chrome" id="chrome">
+<header class="top">
+  <a class="brand" href="https://gowithdme.com/"><img src="assets/favicon.svg" alt="" width="26" height="26">GoWith<span>DME</span></a>
+  <span class="tag">Browser</span>
+  <button type="button" class="themeBtn" id="themeBtn" title="Ganti tema" aria-label="Ganti tema"></button>
+</header>
+
+<div class="tabs" id="tabs" role="tablist" aria-label="Tab"></div>
+
+<div class="bar toolbar">
+  <div class="navgrp">
+    <button type="button" class="ib" id="back" title="Mundur (Alt+←)" aria-label="Mundur" disabled><svg class="ic"><use href="#i-back"/></svg></button>
+    <button type="button" class="ib" id="fwd" title="Maju (Alt+→)" aria-label="Maju" disabled><svg class="ic"><use href="#i-fwd"/></svg></button>
+    <button type="button" class="ib" id="reload" title="Muat ulang" aria-label="Muat ulang" disabled><svg class="ic"><use href="#i-reload"/></svg></button>
+    <button type="button" class="ib" id="home" title="Beranda" aria-label="Beranda"><svg class="ic"><use href="#i-home"/></svg></button>
+  </div>
+  <form id="form" class="omni" novalidate role="search">
+    <svg class="ic lead" id="secIcon" aria-hidden="true"><use href="#i-search"/></svg>
+    <input id="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+           placeholder="Ketik alamat situs atau kata pencarian" aria-label="Alamat atau pencarian"
+           role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg">
+    <span class="chip" id="modeChip" hidden></span>
+    <button type="button" class="ib inl" id="star" title="Bookmark" aria-label="Bookmark" aria-pressed="false" disabled><svg class="ic"><use href="#i-star"/></svg></button>
+    <ul class="sugg" id="sugg" role="listbox" aria-label="Saran" hidden></ul>
+  </form>
+  <button type="button" class="ib" id="menuBtn" title="Menu" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menu"><svg class="ic"><use href="#i-dots"/></svg></button>
+  <div class="menu" id="menu" role="menu" hidden></div>
+</div>
+
+<div class="bar opts">
+  <label title="Proxy disarankan: situs yang melarang iframe tetap bisa dibuka. Langsung: dimuat apa adanya.">Mode
+    <select id="mode">
+      <option value="proxy">Proxy</option>
+      <option value="direct">Langsung</option>
+    </select>
+  </label>
+  <label>Layar
+    <select id="size">
+      <option value="0">Penuh</option>
+      <option value="360">HP 360 px</option>
+      <option value="768">Tablet 768 px</option>
+      <option value="1280">Desktop 1280 px</option>
+    </select>
+  </label>
+  <span class="info" id="info" role="status" aria-live="polite"></span>
+</div>
+</div>
+
+<div class="load" id="load" hidden role="progressbar" aria-label="Memuat"></div>
+
+<div class="notice" id="notice" hidden role="status">
+  <svg class="ic"><use href="#i-alert"/></svg>
+  <span id="noticeText"></span>
+  <span class="acts">
+    <button type="button" id="tryProxy" hidden>Coba lewat proxy</button>
+    <a id="openTab" href="#" target="_blank" rel="noopener noreferrer">Buka di tab baru <svg class="ic sm"><use href="#i-ext"/></svg></a>
+    <button type="button" class="ib sm" id="noticeX" title="Tutup" aria-label="Tutup pemberitahuan"><svg class="ic"><use href="#i-x"/></svg></button>
+  </span>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<button type="button" class="exitFocus" id="exitFocus" hidden aria-label="Keluar mode fokus">Keluar fokus</button>
+
+<main class="stage" id="stage" aria-label="Halaman" tabindex="-1">
+  <div class="empty" id="empty">
+    <img class="hero" src="assets/favicon.svg" alt="" width="56" height="56">
+    <h1>Browser GoWithDME</h1>
+    <p>Ketik alamat situs atau kata pencarian di atas. Tab, riwayat, dan bookmark tersimpan di perangkatmu.</p>
+    <div class="dial" id="dial"></div>
+    <section class="about" aria-labelledby="aboutH">
+      <h2 id="aboutH">Tes tampilan web tanpa ribet</h2>
+      <p>Buka situs apa saja langsung di halaman ini, lalu ganti ukuran layar ke <strong>HP 360 px</strong>, <strong>tablet 768 px</strong>, atau <strong>desktop 1280 px</strong> untuk melihat tampilan responsifnya. Gratis dan tanpa install.</p>
+      <ul>
+        <li>Tab, bookmark, dan riwayat tersimpan di perangkatmu</li>
+        <li>Mode proxy untuk situs yang melarang ditampilkan di iframe</li>
+        <li>Bagikan tautan lengkap dengan ukuran layarnya lewat menu <strong>⋮</strong></li>
+        <li>Bisa dipasang sebagai aplikasi di layar utama</li>
+      </ul>
+    </section>
+    <p class="hint">Pintasan: <kbd>Ctrl</kbd>+<kbd>L</kbd> alamat · <kbd>Alt</kbd>+<kbd>T</kbd> tab baru · <kbd>Alt</kbd>+<kbd>W</kbd> tutup tab</p>
+  </div>
+</main>
+
+<footer class="foot" id="foot">
+  <span class="copy">&copy; 2026 GoWithDME</span>
+  <nav aria-label="Informasi legal">
+    <a href="legal.html#privasi" target="_blank" rel="noopener">Privasi</a>
+    <a href="legal.html#syarat" target="_blank" rel="noopener">Syarat</a>
+    <a href="legal.html#larangan" target="_blank" rel="noopener">Penggunaan terlarang</a>
+    <a href="legal.html#proxy" target="_blank" rel="noopener">Mode proxy</a>
+    <a href="legal.html#pelacakan" target="_blank" rel="noopener">Pengaturan pelacakan</a>
+    <a href="legal.html#kontak" target="_blank" rel="noopener">Kontak</a>
+  </nav>
+  <span class="note">Situs yang dibuka adalah tanggung jawab pemiliknya. Lalu lintas dicatat secara anonim.</span>
+</footer>
+
+<noscript><p style="padding:20px;text-align:center">Browser ini membutuhkan JavaScript.</p></noscript>
+
+<script src="js/config.js"></script>
+<script src="js/track.js"></script>
+<script src="js/moderasi.js"></script>
+<script src="js/pwa.js"></script>
+<script src="js/browser.js"></script>
+</body>
+</html>
