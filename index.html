@@ -63,12 +63,23 @@ h3{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:v
 .ad b{display:block;font-size:15px;line-height:1.3}.ad small{display:block;color:var(--mut);font-size:12.5px;line-height:1.35;margin-top:1px}
 .ad .lb{flex:none;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
 #adLogin{margin:14px 0 0}
+.srch{margin:0 0 16px}.srch h2{margin:0 0 2px;font-size:19px;letter-spacing:-.01em}.srch p{margin:0 0 12px;color:var(--mut);font-size:13.5px}
+.sf{display:flex;gap:8px}.sf input{flex:1;min-width:0;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--fg);font:inherit}
+.sf button{flex:none;width:auto;margin:0;min-height:0;padding:13px 20px;border:0;border-radius:12px;background:var(--pri);color:var(--pri-ink,#fff);font:600 15px inherit;cursor:pointer}
+.sq{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.sq a{padding:8px 13px;border:1px solid var(--line);border-radius:99px;font-size:13.5px;text-decoration:none;background:var(--soft,var(--card));color:var(--fg)}
+.sq a.main{border-color:var(--pri);font-weight:600}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.it{transition:none}}
 </style></head><body>
 <header class="hd"><div><a class="logo" href="https://gowithdme.com/id/" target="_blank" rel="noopener" aria-label="GoWithDME"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7.5" fill="#0F5C48"/><path d="M23.35 11.75A8.5 8.5 0 1 0 24.5 16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M16.5 16H24.5" fill="none" stroke="#E4501A" stroke-width="4" stroke-linecap="round"/></svg><span class="w">GoWith<b>DME</b></span></a><span class="tag">WiFi Gratis</span></div></header>
 <div class="page">
 <div id="adTop" class="ad" hidden></div>
+<section class="card srch" aria-label="Cari dan jelajah gratis">
+<h2>Cari &amp; jelajah gratis</h2>
+<p>Tanpa login. Cari event, gunung, dan blog, atau buka situs web.</p>
+<form class="sf" id="sf"><input id="sq" type="text" inputmode="search" autocomplete="off" autocapitalize="off" placeholder="Cari atau ketik alamat situs" aria-label="Cari"><button>Cari</button></form>
+<div class="sq"><a class="main" href="search/">🔎 Search</a><a class="main" href="browser/">🌐 Browser</a><a href="search/?q=Konser%20terdekat%20di%20Bandung%20bulan%20ini">Konser terdekat</a><a href="search/?q=Gunung%20apa%20yang%20cocok%20untuk%20pemula%3F">Gunung pemula</a></div>
+</section>
 <div class="layout">
 <aside id="side">
 <main>
@@ -121,6 +132,12 @@ if($("go"))$("go").onclick=function(){
   /* login memakai halaman login situs utama; sesudahnya /id/wifi mengesahkan kode ini */
   location.href="https://gowithdme.com/id/login?next="+encodeURIComponent("wifi?c="+code);
 };
+
+/* kotak cari di halaman utama: alamat situs -> Browser, kata kunci -> Search */
+(function(){var f=$("sf"),q=$("sq");if(!f)return;
+ function url(t){return /^https?:\/\//i.test(t)||/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(t)}
+ f.onsubmit=function(e){e.preventDefault();var t=q.value.trim();if(!t){q.focus();return}
+  location.href=url(t)?"browser/?u="+encodeURIComponent(t):"search/?q="+encodeURIComponent(t)}})();
 
 try{if(matchMedia("(min-width:900px)").matches)document.getElementById("eco").open=true}catch(e){}
 
