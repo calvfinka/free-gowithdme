@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Dea, maskot Dea AI">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f472b6"/><stop offset=".55" stop-color="#a855f7"/><stop offset="1" stop-color="#5b21b6"/></linearGradient>
+<linearGradient id="hair" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#5a2a78"/><stop offset="1" stop-color="#2a1040"/></linearGradient>
+<linearGradient id="tip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ec4899" stop-opacity="0"/><stop offset="1" stop-color="#ec4899"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2d2"/><stop offset="1" stop-color="#fdcdb9"/></linearGradient>
+<linearGradient id="iris" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eadcfb"/></linearGradient>
+<clipPath id="c"><circle cx="256" cy="256" r="256"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+<rect width="512" height="512" fill="url(#bg)"/>
+<circle cx="256" cy="238" r="196" fill="#fff" opacity=".10"/>
+<path id="b" d="M256 78C152 78 108 160 108 262C108 330 100 372 80 404C118 428 176 424 204 396L308 396C336 424 394 428 432 404C412 372 404 330 404 262C404 160 360 78 256 78Z" fill="url(#hair)"/>
+<path d="M108 320C106 354 96 380 80 404C118 428 176 424 204 396L170 320ZM404 320C406 354 416 380 432 404C394 428 336 424 308 396L342 320Z" fill="url(#tip)" opacity=".85"/>
+<path d="M96 512C104 438 158 408 220 398L292 398C354 408 408 438 416 512Z" fill="url(#top)"/>
+<path d="M224 340h64v62Q256 438 224 402Z" fill="#f6bba8"/>
+<path d="M220 398Q256 448 292 398" fill="none" stroke="#7c3aed" stroke-width="9" stroke-linecap="round"/>
+<path d="M256 445C257.496 458.26 259.74 460.504 273 462C259.74 463.496 257.496 465.74 256 479C254.504 465.74 252.26 463.496 239 462C252.26 460.504 254.504 458.26 256 445Z" fill="#ec4899"/>
+<path d="M146 236C146 160 190 126 256 126S366 160 366 236C366 322 316 378 256 378S146 322 146 236Z" fill="url(#skin)"/>
+<ellipse cx="173" cy="310" rx="22" ry="12" fill="#ff7fa6" opacity=".42"/><ellipse cx="339" cy="310" rx="22" ry="12" fill="#ff7fa6" opacity=".42"/>
+<path d="M181 279Q202 253 223 279" fill="none" stroke="#2b1540" stroke-width="9" stroke-linecap="round"/><path d="M289 279Q310 253 331 279" fill="none" stroke="#2b1540" stroke-width="9" stroke-linecap="round"/>
+<path d="M180 226Q201 214 222 222M290 222Q311 214 332 226" fill="none" stroke="#4a2262" stroke-width="7" stroke-linecap="round"/>
+<path d="M253 299q5 7 -3 9" fill="none" stroke="#e39a88" stroke-width="5" stroke-linecap="round"/>
+<path d="M228 320Q256 324 284 320Q280 358 256 358Q232 358 228 320Z" fill="#8c2450"/><path d="M240 347Q256 335 272 347Q266 357 256 357Q246 357 240 347Z" fill="#ff7fa6"/>
+<path d="M130 268C118 156 172 92 262 92C350 92 396 158 382 268C368 232 358 206 344 178C308 208 236 222 176 208C158 226 142 244 130 268Z" fill="url(#hair)"/>
+<path d="M344 178C300 176 262 156 244 118C232 164 204 194 160 214C216 228 300 214 344 178Z" fill="url(#hair)"/>
+<path d="M178 132C204 110 236 102 268 104" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".22"/>
+<path d="M354 135C356.552 157.62 360.38 161.448 383 164C360.38 166.552 356.552 170.38 354 193C351.448 170.38 347.62 166.552 325 164C347.62 161.448 351.448 157.62 354 135Z" fill="#fff"/><path d="M383 186C383.968 194.58 385.42 196.032 394 197C385.42 197.968 383.968 199.42 383 208C382.032 199.42 380.58 197.968 372 197C380.58 196.032 382.032 194.58 383 186Z" fill="#f9a8d4"/>
+</g>
+<path d="M84 173C85.496 186.26 87.74 188.504 101 190C87.74 191.496 85.496 193.74 84 207C82.504 193.74 80.26 191.496 67 190C80.26 188.504 82.504 186.26 84 173Z" fill="#fff"/><path d="M430 306C431.056 315.36 432.64 316.944 442 318C432.64 319.056 431.056 320.64 430 330C428.944 320.64 427.36 319.056 418 318C427.36 316.944 428.944 315.36 430 306Z" fill="#f9c6e0"/>
+</svg>

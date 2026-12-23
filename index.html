@@ -128,14 +128,14 @@ label.ck:has(input:checked){border-color:var(--pri);background:var(--soft)}
 </aside>
 <div class="col">
 <section class="card dea" aria-labelledby="deaT">
-<div class="dea-h"><span class="dea-av" aria-hidden="true">D</span><div><h2 id="deaT">Tanya Dea</h2><p>Asisten AI. Bisa ditanya tanpa login.</p></div></div>
+<div class="dea-h"><img class="dea-av" id="deaAv" src="assets/maskot/dea-ramah.svg" alt="" width="56" height="56"><div><h2 id="deaT">Tanya Dea</h2><p>Asisten AI. Bisa ditanya tanpa login.</p></div></div>
 <div id="deaLog" class="dea-log" role="log" aria-live="polite"><div class="dea-b">Halo, aku Dea! Bingung cara online? Tanya aku saja.</div></div>
 <div class="dea-q"><button type="button">Cara login WiFi?</button><button type="button">Data apa yang dicatat?</button></div>
 <form id="deaF" class="dea-f"><input id="deaI" type="text" maxlength="500" autocomplete="off" placeholder="Tulis pertanyaanmu" aria-label="Pertanyaan untuk Dea"><button aria-label="Kirim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
 <small class="dea-n">Jawaban AI bisa keliru. Jangan kirim kata sandi atau data pribadi.</small>
 <style>
 .dea-h{display:flex;gap:12px;align-items:center;margin-bottom:12px}.dea-h h2{font-size:18px}.dea-h p{margin:0;font-size:13px}
-.dea-av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ec4899,#7c3aed);color:#fff;font-weight:800;font-size:20px}
+.dea-av{flex:none;width:56px;height:56px;border-radius:50%}
 .dea-log{display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto;overscroll-behavior:contain}
 .dea-b{align-self:flex-start;max-width:88%;padding:10px 14px;border-radius:16px 16px 16px 4px;background:var(--soft);font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
 .dea-b.me{align-self:flex-end;border-radius:16px 16px 4px 16px;background:var(--pri);color:var(--pri-ink)}
@@ -221,19 +221,22 @@ try{if(matchMedia("(min-width:900px)").matches)document.getElementById("eco").op
 (function(){
   var f=document.getElementById("deaF"),i=document.getElementById("deaI"),log=document.getElementById("deaLog"),h=[],sibuk=false;
   if(!f)return;
+  var av=document.getElementById("deaAv");
+  function muka(n){av.src="assets/maskot/dea-"+n+".svg"}
+  ["mikir","senang"].forEach(function(n){new Image().src="assets/maskot/dea-"+n+".svg"});
   function bubble(t,me){var d=document.createElement("div");d.className="dea-b"+(me?" me":"");d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
   function bersih(t){return String(t||"").replace(/<!--[\s\S]*?-->/g,"").replace(/^\s*_Dea lagi mikir\.\.\._\s*/,"").replace(/\*\*/g,"").trim()}
   function kirim(q){
-    q=q.trim();if(!q||sibuk)return;sibuk=true;i.value="";bubble(q,true);var b=bubble("Dea lagi ngetik...");
+    q=q.trim();if(!q||sibuk)return;sibuk=true;i.value="";bubble(q,true);var b=bubble("Dea lagi ngetik...");muka("mikir");var ok=false;
     h.push({role:"user",content:q});h=h.slice(-7);
     var c=new AbortController(),t=setTimeout(function(){c.abort()},45000);
     fetch("https://dme-ai.calvfinka.workers.dev",{method:"POST",signal:c.signal,headers:{"Content-Type":"application/json"},body:JSON.stringify({history:h})})
     .then(function(r){return r.json().then(function(d){
       var a=bersih(d.text);
-      if(r.ok&&a){h.push({role:"assistant",content:a});b.textContent=a}
+      if(r.ok&&a){h.push({role:"assistant",content:a});b.textContent=a;ok=true}
       else{h.pop();b.textContent=d.message||"Dea belum bisa menjawab. Coba lagi ya."}})})
     .catch(function(){h.pop();b.textContent="Dea belum bisa dihubungi. Cek sambungan WiFi, lalu coba lagi."})
-    .then(function(){clearTimeout(t);sibuk=false;log.scrollTop=log.scrollHeight});
+    .then(function(){clearTimeout(t);sibuk=false;muka(ok?"senang":"ramah");log.scrollTop=log.scrollHeight});
   }
   f.onsubmit=function(e){e.preventDefault();kirim(i.value)};
   [].forEach.call(document.querySelectorAll(".dea-q button"),function(x){x.onclick=function(){kirim(x.textContent)}});
