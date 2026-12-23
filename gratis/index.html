@@ -9,7 +9,7 @@
 :root{--bg:#f4f7f6;--card:#fff;--fg:#0d1110;--mut:#4b5a55;--pri:#0e5a46;--acc:#e4501a;--line:#d5deda}
 @media(prefers-color-scheme:dark){:root{--bg:#0d1110;--card:#161c1a;--fg:#eef3f1;--mut:#9fb0aa;--pri:#34d399;--line:#2a3532}}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:22px 16px 40px}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:17px/1.5 Teks,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:22px 16px 40px}
 .w{max-width:640px;margin:0 auto}
 h1{font-size:26px;margin:18px 0 4px}p{color:var(--mut);margin:0 0 18px;font-size:14.5px}
 form{display:flex;gap:8px}
@@ -23,15 +23,18 @@ button,.b{padding:14px 18px;border:0;border-radius:14px;background:var(--pri);co
 .c b{display:block;font-size:16px}.c span{color:var(--mut);font-size:13px}
 .n{margin-top:22px;font-size:12.5px;color:var(--mut)}
 a.k{color:var(--pri)}
+@font-face{font-family:Teks;src:url(../assets/font/teks.woff) format('woff');font-weight:200 900;font-display:swap}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c b{display:flex;align-items:center;gap:8px}.c .i{color:var(--pri)}.c{border-radius:22px}button{font-family:inherit}
 </style></head><body><div class="w">
 <a class="k" href="../" style="font-size:14px;text-decoration:none">← Kembali ke WiFi Gratis</a>
-<h1>Jelajah Gratis</h1>
-<p>Cari info event, gunung, dan blog GoWithDME, atau buka situs web. Tanpa login.</p>
+<h1>Jelajah dulu, gratis</h1>
+<p>Cari info event, gunung, dan blog GoWithDME, atau buka situs web. Tidak perlu login.</p>
 <form id="f"><input id="q" type="text" inputmode="search" autocomplete="off" autocapitalize="off" placeholder="Kata kunci atau alamat situs" aria-label="Cari" autofocus><button>Cari</button></form>
 <div class="row"><a href="#" id="a1">Cari di GoWithDME</a><a href="#" id="a2">Buka / cari di web</a></div>
 <div class="g">
- <a class="c" href="../search/"><b>🔎 Search</b><span>Event, artis, blog, dan komunitas GoWithDME</span></a>
- <a class="c" href="../browser/"><b>🌐 Browser</b><span>Buka situs lewat proxy GoWithDME</span></a>
+ <a class="c" href="../search/"><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg>Search</b><span>Event, artis, blog, dan komunitas GoWithDME</span></a>
+ <a class="c" href="../browser/"><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Browser</b><span>Buka situs lewat proxy GoWithDME</span></a>
 </div>
 <p class="n">Browser bekerja lewat proxy: sebagian situs yang berat (login, video, WebSocket) bisa tampil tidak sempurna. Untuk akses penuh ke internet, <a class="k" href="../">login WiFi</a> dulu. Pemakaian tunduk pada <a class="k" href="https://gowithdme.com/id/terms">Syarat</a> dan Penggunaan terlarang di <a class="k" href="../browser/legal.html">halaman legal browser</a>.</p>
 </div>

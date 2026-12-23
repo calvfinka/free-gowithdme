@@ -2,7 +2,7 @@
    Hanya menyimpan berkas situs ini (cangkang aplikasi) agar bisa dibuka cepat dan tetap tampil saat offline.
    TIDAK menyentuh permintaan ke domain lain: proxy (workers.dev), Supabase, dan situs yang dibuka tidak lewat sini.
    Strategi: jaringan dulu, cadangan dari cache. Jadi hasil deploy baru langsung terlihat. */
-var CACHE = "gwd-browser-v1";
+var CACHE = "gwd-browser-v2";
 var SHELL = [
   "./", "index.html", "legal.html",
   "css/style.css", "css/browser.css", "css/legal.css",

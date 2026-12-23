@@ -4,13 +4,13 @@
 <title>WiFi Gratis · GoWithDME</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0E5A46">
-<link rel="icon" href="https://gowithdme.com/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="browser/assets/favicon.svg" type="image/svg+xml">
 <style>
 :root{--bg:#f4f7f6;--card:#fff;--fg:#0d1110;--mut:#4b5a55;--pri:#0e5a46;--pri-ink:#fff;--acc:#e4501a;--line:#d5deda;--err:#b3261e;--soft:#eef4f1;--r:16px}
 @media(prefers-color-scheme:dark){:root{--bg:#0d1110;--card:#161c1a;--fg:#eef3f1;--mut:#9fb0aa;--pri:#34d399;--pri-ink:#04130d;--acc:#ff7a45;--line:#2a3532;--err:#f2b8b5;--soft:#1b2421}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:0 0 env(safe-area-inset-bottom)}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 Teks,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:0 0 env(safe-area-inset-bottom)}
 a{color:var(--pri)}
 .hd{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left))}
 .hd>div{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -23,7 +23,7 @@ a{color:var(--pri)}
 .promo i{font-style:normal;color:#ffd2bd}
 @media(prefers-color-scheme:dark){.promo i{color:#b45309}}
 .layout{display:grid;gap:16px}
-@media(min-width:900px){.layout{grid-template-columns:400px 1fr;align-items:start}.promo{padding:24px 28px}.promo b{font-size:24px}.promo span{font-size:15px}#side{position:sticky;top:76px}}
+@media(min-width:900px){.layout{grid-template-columns:400px 1fr;align-items:start}.promo{padding:24px 28px}.promo b{font-size:24px}.promo span{font-size:15px}#side{position:sticky;top:68px}}
 main,.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
 h1{margin:0 0 4px;font-size:21px}h2{margin:0;font-size:18px}
 p{margin:0 0 16px;color:var(--mut);font-size:14px}
@@ -68,18 +68,34 @@ h3{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:v
 .sf button{flex:none;width:auto;margin:0;min-height:0;padding:13px 20px;border:0;border-radius:12px;background:var(--pri);color:var(--pri-ink,#fff);font:600 15px inherit;cursor:pointer}
 .sq{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.sq a{padding:8px 13px;border:1px solid var(--line);border-radius:99px;font-size:13.5px;text-decoration:none;background:var(--soft,var(--card));color:var(--fg)}
 .sq a.main{border-color:var(--pri);font-weight:600}
+.col{display:grid;gap:16px;min-width:0}
+.dme-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.dme-h svg{flex:none;width:40px;height:40px;border-radius:11px}
+.dme-h h2{font-size:16px}.dme-h p{margin:1px 0 0;font-size:12.5px}
+.dme-l{list-style:none;margin:0;padding:0}
+.dme-l li{border-top:1px solid var(--line)}
+.dme-l a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;text-decoration:none;color:var(--fg)}
+.dme-l b{display:block;font-size:14.5px}.dme-l small{display:block;color:var(--mut);font-size:12.5px;line-height:1.35}
+.dme-l em{flex:none;font-style:normal;font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.dme-m{display:inline-block;margin-top:6px;font-size:13.5px;font-weight:600}
+@font-face{font-family:Teks;src:url(assets/font/teks.woff) format('woff');font-weight:200 900;font-display:swap}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.logo .mark{border-radius:9px}
+main,.card,.eco{border-radius:22px;box-shadow:0 1px 2px rgba(10,50,38,.05),0 8px 24px -18px rgba(10,50,38,.25)}
+button,.sf button{border-radius:14px;font-family:inherit;font-size:17px}
+h1{font-size:28px;line-height:1.2;letter-spacing:-.01em;margin-bottom:8px}
+main p{font-size:15.5px}
+.ck{font-size:15px;color:var(--fg)}.ck small{display:block;margin-top:6px;font-size:13.5px;line-height:1.45;color:var(--mut)}
+.sq a{display:flex;align-items:center;gap:7px}.sq .i{width:17px;height:17px}
+.ic{color:var(--pri)}
+.it{border-color:transparent;background:transparent;padding:10px 8px}.it:hover{background:var(--soft);border-color:transparent;transform:none}
+.it small{font-size:13.5px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.it{transition:none}}
 </style></head><body>
 <header class="hd"><div><a class="logo" href="https://gowithdme.com/id/" target="_blank" rel="noopener" aria-label="GoWithDME"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7.5" fill="#0F5C48"/><path d="M23.35 11.75A8.5 8.5 0 1 0 24.5 16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M16.5 16H24.5" fill="none" stroke="#E4501A" stroke-width="4" stroke-linecap="round"/></svg><span class="w">GoWith<b>DME</b></span></a><span class="tag">WiFi Gratis</span></div></header>
 <div class="page">
 <div id="adTop" class="ad" hidden></div>
-<section class="card srch" aria-label="Cari dan jelajah gratis">
-<h2>Cari &amp; jelajah gratis</h2>
-<p>Tanpa login. Cari event, gunung, dan blog, atau buka situs web.</p>
-<form class="sf" id="sf"><input id="sq" type="text" inputmode="search" autocomplete="off" autocapitalize="off" placeholder="Cari atau ketik alamat situs" aria-label="Cari"><button>Cari</button></form>
-<div class="sq"><a class="main" href="search/">🔎 Search</a><a class="main" href="browser/">🌐 Browser</a><a href="search/?q=Konser%20terdekat%20di%20Bandung%20bulan%20ini">Konser terdekat</a><a href="search/?q=Gunung%20apa%20yang%20cocok%20untuk%20pemula%3F">Gunung pemula</a></div>
-</section>
 <div class="layout">
 <aside id="side">
 <main>
@@ -88,28 +104,44 @@ h3{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:v
   <p>Halaman ini dibuka dari jaringan WiFi. Sambungkan HP ke WiFi, lalu buka situs apa saja (misalnya <b>neverssl.com</b>) agar diarahkan ke sini otomatis.</p>
  </section>
  <section id="vLogin" hidden>
-  <h1>WiFi Gratis</h1>
-  <p>Login dengan akun GoWithDME untuk memakai internet. Tidak perlu sandi WiFi. Login sekali, akunmu juga langsung aktif di gowithdme.com.</p>
-  <label class="ck"><input id="ag" type="checkbox"> <span>Saya setuju dengan <a href="https://gowithdme.com/id/terms" target="_blank" rel="noopener">Syarat</a> dan <a href="https://gowithdme.com/id/privacy" target="_blank" rel="noopener">Kebijakan Privasi</a> GoWithDME. Untuk keamanan jaringan, dicatat sementara: akun, perangkat, waktu sambung, jumlah data, dan daftar nama situs (domain) yang dibuka selama login. Isi halaman dan kata sandi tidak dilihat.</span></label>
-  <button id="go" type="button" disabled>Login untuk akses gratis</button>
-  <p style="margin:14px 0 0">Belum punya akun? Daftar lewat tombol di atas. Untuk konfirmasi email, Gmail, Yahoo, dan Outlook bisa dibuka gratis di WiFi ini. Login lewat Google atau email paling lancar di WiFi ini.</p>
+  <h1>Yuk, online gratis</h1>
+  <p>WiFi ini tanpa sandi. Cukup masuk pakai akun GoWithDME, lalu internetmu aktif.</p>
+  <label class="ck"><input id="ag" type="checkbox"> <span>Saya setuju dengan <a href="https://gowithdme.com/id/terms" target="_blank" rel="noopener">Syarat</a> dan <a href="https://gowithdme.com/id/privacy" target="_blank" rel="noopener">Kebijakan Privasi</a> GoWithDME.<small>Demi keamanan jaringan, kami mencatat sementara akun, perangkat, waktu sambung, jumlah data, dan nama situs (domain) yang kamu buka selama login. Isi halaman dan kata sandimu tidak kami lihat.</small></span></label>
+  <button id="go" type="button" disabled>Masuk dan mulai online</button>
+  <p style="margin:14px 0 0">Belum punya akun? Daftar saja lewat tombol di atas. Email konfirmasinya bisa dibuka di Gmail, Yahoo, atau Outlook. Paling lancar masuk pakai Google atau email.</p>
  </section>
  </main>
 <div id="adLogin" class="ad" hidden></div>
 </aside>
+<div class="col">
+<section class="card srch" style="margin:0" aria-label="Cari dan jelajah gratis">
+<h2>Mau cari sesuatu dulu?</h2>
+<p>Bisa tanpa login. Cari event, gunung, atau blog, bisa juga buka situs web.</p>
+<form class="sf" id="sf"><input id="sq" type="text" inputmode="search" autocomplete="off" autocapitalize="off" placeholder="Cari atau ketik alamat situs" aria-label="Cari"><button>Cari</button></form>
+<div class="sq"><a class="main" href="search/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg>Search</a><a class="main" href="browser/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Browser</a><a href="search/?q=Konser%20terdekat%20di%20Bandung%20bulan%20ini">Konser terdekat</a><a href="search/?q=Gunung%20apa%20yang%20cocok%20untuk%20pemula%3F">Gunung pemula</a></div>
+</section>
+<section class="card" aria-labelledby="dmeT">
+<div class="dme-h"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="18" fill="#161616"/><path d="M14 34h6c9 0 12 5 12 14s-3 14-12 14h-6zM39 62V34l9 16 9-16v28M82 34H66v28h16M66 48h12" fill="none" stroke="#e4501a" stroke-width="6" stroke-linejoin="round"/></svg><div><h2 id="dmeT">WiFi ini dari DME Studio</h2><p>Sambil online, coba juga karya kami.</p></div></div>
+<ul class="dme-l">
+<li><a href="https://gowithdme.com/id/" target="_blank" rel="noopener"><span><b>GoWithDME</b><small>Cari event dan teman berangkat</small></span><em>Tanpa login</em></a></li>
+<li><a href="https://jurkon.my.id/" target="_blank" rel="noopener"><span><b>Jurnal Koneksi</b><small>Catatan pendek, tanpa iklan</small></span><em>Setelah login</em></a></li>
+<li><a href="https://smartphone-empire.my.id/game/" target="_blank" rel="noopener"><span><b>Smartphone Empire</b><small>Game membangun perusahaan ponsel</small></span><em>Setelah login</em></a></li>
+</ul>
+<a class="dme-m" href="https://dme.my.id/id/" target="_blank" rel="noopener">Kenali DME Studio →</a>
+</section>
 <details id="eco" class="eco"><summary><span><b>Ekosistem GoWithDME</b><small>Artis, blog, AI, search, browser, docs, template. Gratis tanpa login</small></span></summary><div class="ecob">
 <div class="grid">
-<a class="it" href="gratis/"><span class="ic" aria-hidden="true">🧭</span><span><b>Jelajah Gratis</b><small>Cari info &amp; buka web tanpa login</small><u>free.gowithdme.com/gratis</u></span></a>
-<a class="it" href="https://gowithdme.com/id/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🏠</span><span><b>GoWithDME</b><small>Portal konser, festival &amp; naik gunung</small><u>gowithdme.com/id</u></span></a>
-<a class="it" href="https://artis.gowithdme.com/id/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🎤</span><span><b>Artis</b><small>Jadwal konser per artis</small><u>artis.gowithdme.com/id</u></span></a>
-<a class="it" href="https://blog.gowithdme.com" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📰</span><span><b>Blog</b><small>Artikel &amp; panduan konser, gunung</small><u>blog.gowithdme.com</u></span></a>
-<a class="it" href="https://ai.gowithdme.com/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🤖</span><span><b>AI (Dea)</b><small>Asisten untuk tanya seputar event</small><u>ai.gowithdme.com</u></span></a>
-<a class="it" href="search/"><span class="ic" aria-hidden="true">🔎</span><span><b>Search</b><small>Pencarian lengkap event &amp; artis</small><u>free.gowithdme.com/search</u></span></a>
-<a class="it" href="browser/"><span class="ic" aria-hidden="true">🌐</span><span><b>Browser</b><small>Buka situs lewat proxy GoWithDME</small><u>free.gowithdme.com/browser</u></span></a>
-<a class="it" href="https://tempmail.gowithdme.com" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">✉️</span><span><b>Tempmail</b><small>Email sementara untuk daftar tanpa spam</small><u>tempmail.gowithdme.com</u></span></a>
-<a class="it" href="https://docs.gowithdme.com" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📚</span><span><b>Docs</b><small>Dokumentasi, hak cipta &amp; panduan</small><u>docs.gowithdme.com</u></span></a>
-<a class="it" href="https://template.gowithdme.com" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🧩</span><span><b>Template</b><small>Template Blogger GWM Majalah</small><u>template.gowithdme.com</u></span></a>
-<a class="it" href="https://gowithdme.com/id/developers" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🧑‍💻</span><span><b>Developer</b><small>Info API untuk pengembang</small><u>gowithdme.com/id/developers</u></span></a>
+<a class="it" href="gratis/"><span class="ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span><b>Jelajah Gratis</b><small>Cari info &amp; buka web tanpa login</small></span></a>
+<a class="it" href="https://gowithdme.com/id/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></span><span><b>GoWithDME</b><small>Portal konser, festival &amp; naik gunung</small></span></a>
+<a class="it" href="https://artis.gowithdme.com/id/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.500V21"/></svg></span><span><b>Artis</b><small>Jadwal konser per artis</small></span></a>
+<a class="it" href="https://blog.gowithdme.com" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><span><b>Blog</b><small>Artikel &amp; panduan konser, gunung</small></span></a>
+<a class="it" href="https://ai.gowithdme.com/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/><path d="M9 10.500h.010M12 10.500h.010M15 10.500h.010"/></svg></span><span><b>AI (Dea)</b><small>Asisten untuk tanya seputar event</small></span></a>
+<a class="it" href="search/"><span class="ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg></span><span><b>Search</b><small>Pencarian lengkap event &amp; artis</small></span></a>
+<a class="it" href="browser/"><span class="ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span><b>Browser</b><small>Buka situs lewat proxy GoWithDME</small></span></a>
+<a class="it" href="https://tempmail.gowithdme.com" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span><b>Tempmail</b><small>Email sementara untuk daftar tanpa spam</small></span></a>
+<a class="it" href="https://docs.gowithdme.com" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C10 4.500 7 4 4 4.500v14c3-.500 6 0 8 1.500 2-1.500 5-2 8-1.500v-14c-3-.500-6 0-8 1.500zM12 6v14"/></svg></span><span><b>Docs</b><small>Dokumentasi, hak cipta &amp; panduan</small></span></a>
+<a class="it" href="https://template.gowithdme.com" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/></svg></span><span><b>Template</b><small>Template Blogger GWM Majalah</small></span></a>
+<a class="it" href="https://gowithdme.com/id/developers" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span><span><b>Developer</b><small>Info API untuk pengembang</small></span></a>
 </div>
 <div class="blk"><h3>Jelajah</h3><ul class="chips"><li><a href="https://gowithdme.com/id/event-terdekat" target="_blank" rel="noopener">Event terdekat</a></li><li><a href="https://gowithdme.com/id/konser-festival" target="_blank" rel="noopener">Konser &amp; festival</a></li><li><a href="https://gowithdme.com/id/naik-gunung" target="_blank" rel="noopener">Naik gunung</a></li><li><a href="https://gowithdme.com/id/teman" target="_blank" rel="noopener">Cari teman</a></li><li><a href="https://gowithdme.com/id/komunitas" target="_blank" rel="noopener">Komunitas</a></li><li><a href="https://gowithdme.com/id/pasang-event" target="_blank" rel="noopener">Pasang event</a></li></ul></div>
 <div class="blk"><h3>Alat gratis</h3><ul class="chips"><li><a href="https://gowithdme.com/id/alat" target="_blank" rel="noopener">Semua alat</a></li><li><a href="https://gowithdme.com/id/alat-suhu" target="_blank" rel="noopener">Cuaca &amp; suhu</a></li><li><a href="https://gowithdme.com/id/alat-patungan" target="_blank" rel="noopener">Patungan</a></li><li><a href="https://gowithdme.com/id/alat-packing" target="_blank" rel="noopener">Packing</a></li><li><a href="https://gowithdme.com/id/alat-ransel" target="_blank" rel="noopener">Ransel</a></li><li><a href="https://gowithdme.com/id/alat-logistik" target="_blank" rel="noopener">Logistik</a></li></ul></div>
@@ -117,7 +149,8 @@ h3{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:v
 <a class="smfull" href="https://gowithdme.com/id/sitemap" target="_blank" rel="noopener">Buka peta situs lengkap →</a>
 </div></details>
 </div>
-<p class="cp">© GoWithDME · Jurkon Studio · <a href="https://gowithdme.com/id/privacy" target="_blank" rel="noopener">Privasi</a> · <a href="https://gowithdme.com/id/terms" target="_blank" rel="noopener">Syarat</a></p>
+</div>
+<p class="cp">© GoWithDME · DME Studio · <a href="https://gowithdme.com/id/privacy" target="_blank" rel="noopener">Privasi</a> · <a href="https://gowithdme.com/id/terms" target="_blank" rel="noopener">Syarat</a></p>
 </div>
 <script>
 var $=function(i){return document.getElementById(i)};
