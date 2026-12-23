@@ -90,6 +90,14 @@ main p{font-size:15.5px}
 .ic{color:var(--pri)}
 .it{border-color:transparent;background:transparent;padding:10px 8px}.it:hover{background:var(--soft);border-color:transparent;transform:none}
 .it small{font-size:13.5px}
+.steps{display:flex;gap:6px;list-style:none;margin:0 0 16px;padding:0}
+.steps li{flex:1;display:flex;align-items:center;gap:7px;font-size:13.5px;color:var(--mut);border-top:3px solid var(--line);padding-top:9px}
+.steps i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700}
+.steps .now{color:var(--fg);font-weight:700;border-color:var(--pri)}.steps .now i{border-color:var(--pri)}
+.steps .done{color:var(--fg);border-color:var(--pri)}.steps .done i{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
+label.ck{margin:0;padding:14px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;gap:12px}
+label.ck:has(input:checked){border-color:var(--pri);background:var(--soft)}
+.ck input{width:24px;height:24px;margin-top:0;accent-color:var(--pri)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.it{transition:none}}
 </style></head><body>
@@ -105,6 +113,11 @@ main p{font-size:15.5px}
  </section>
  <section id="vLogin" hidden>
   <h1>Yuk, online gratis</h1>
+  <ol class="steps" aria-label="Langkah">
+   <li id="s1" class="now"><i aria-hidden="true">1</i>Setuju</li>
+   <li id="s2"><i aria-hidden="true">2</i>Masuk</li>
+   <li id="s3"><i aria-hidden="true">3</i>Online</li>
+  </ol>
   <p>WiFi ini tanpa sandi. Cukup masuk pakai akun GoWithDME, lalu internetmu aktif.</p>
   <label class="ck"><input id="ag" type="checkbox"> <span>Saya setuju dengan <a href="https://gowithdme.com/id/terms" target="_blank" rel="noopener">Syarat</a> dan <a href="https://gowithdme.com/id/privacy" target="_blank" rel="noopener">Kebijakan Privasi</a> GoWithDME.<small>Demi keamanan jaringan, kami mencatat sementara akun, perangkat, waktu sambung, jumlah data, dan nama situs (domain) yang kamu buka selama login. Isi halaman dan kata sandimu tidak kami lihat.</small></span></label>
   <button id="go" type="button" disabled>Masuk dan mulai online</button>
@@ -159,7 +172,9 @@ try{if(code)sessionStorage.setItem("wc",code);else code=sessionStorage.getItem("
 if(code&&!/^[A-Za-z0-9]{10,32}$/.test(code))code=null;
 function show(v){["vNo","vLogin"].forEach(function(x){$(x).hidden=x!==v})}
 if(!code)show("vNo");else show("vLogin");
-if($("ag"))$("ag").onchange=function(){$("go").disabled=!this.checked};
+function tick(){var on=$("ag").checked;$("go").disabled=!on;
+  $("s1").className=on?"done":"now";$("s2").className=on?"now":"";$("s1").firstChild.textContent=on?"\u2713":"1"}
+if($("ag")){$("ag").onchange=tick;window.addEventListener("pageshow",tick);tick()}
 if($("go"))$("go").onclick=function(){
   if(!$("ag").checked||!code)return;
   /* login memakai halaman login situs utama; sesudahnya /id/wifi mengesahkan kode ini */
