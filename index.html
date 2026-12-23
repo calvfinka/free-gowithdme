@@ -128,7 +128,7 @@ label.ck:has(input:checked){border-color:var(--pri);background:var(--soft)}
 </aside>
 <div class="col">
 <section class="card dea" aria-labelledby="deaT">
-<div class="dea-h"><img class="dea-av" id="deaAv" src="assets/maskot/dea-ramah.svg" alt="" width="56" height="56"><div><h2 id="deaT">Tanya Dea</h2><p>Asisten AI. Bisa ditanya tanpa login.</p></div></div>
+<div class="dea-h"><img class="dea-av" id="deaAv" src="assets/maskot/dea-ramah.svg?v=2" alt="" width="56" height="56"><div><h2 id="deaT">Tanya Dea</h2><p>Asisten AI. Bisa ditanya tanpa login.</p></div></div>
 <div id="deaLog" class="dea-log" role="log" aria-live="polite"><div class="dea-b">Halo, aku Dea! Bingung cara online? Tanya aku saja.</div></div>
 <div class="dea-q"><button type="button">Cara login WiFi?</button><button type="button">Data apa yang dicatat?</button></div>
 <form id="deaF" class="dea-f"><input id="deaI" type="text" maxlength="500" autocomplete="off" placeholder="Tulis pertanyaanmu" aria-label="Pertanyaan untuk Dea"><button aria-label="Kirim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
@@ -222,8 +222,8 @@ try{if(matchMedia("(min-width:900px)").matches)document.getElementById("eco").op
   var f=document.getElementById("deaF"),i=document.getElementById("deaI"),log=document.getElementById("deaLog"),h=[],sibuk=false;
   if(!f)return;
   var av=document.getElementById("deaAv");
-  function muka(n){av.src="assets/maskot/dea-"+n+".svg"}
-  ["mikir","senang"].forEach(function(n){new Image().src="assets/maskot/dea-"+n+".svg"});
+  function muka(n){av.src="assets/maskot/dea-"+n+".svg?v=2"}
+  ["mikir","senang"].forEach(function(n){new Image().src="assets/maskot/dea-"+n+".svg?v=2"});
   function bubble(t,me){var d=document.createElement("div");d.className="dea-b"+(me?" me":"");d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
   function bersih(t){return String(t||"").replace(/<!--[\s\S]*?-->/g,"").replace(/^\s*_Dea lagi mikir\.\.\._\s*/,"").replace(/\*\*/g,"").trim()}
   function kirim(q){
